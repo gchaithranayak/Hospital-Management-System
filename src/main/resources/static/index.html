@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="container-fluid d-flex align-items-center gap-3">
+    <div class="hospital-mark">✚</div>
+    <div>
+      <h1>Hospital Management System</h1>
+      <p>Patient Management Portal</p>
+    </div>
+  </div>
+</header>
+
+<main class="container-fluid page-shell">
+  <div class="row g-3">
+    <section class="col-lg-8">
+      <div class="section-heading">
+        <div>
+          <h2>Patient Details</h2>
+          <span class="total-count" id="totalCount">Total Patients: 0</span>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-primary btn-sm" id="refreshBtn">↻ Refresh</button>
+          <button class="btn btn-primary btn-sm" id="addPatientBtn">＋ Add Patient</button>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <div class="input-group">
+          <span class="input-group-text">⌕</span>
+          <input type="search" class="form-control" id="searchInput" placeholder="Search Patient ID or Patient Name">
+        </div>
+        <button class="btn btn-outline-secondary" id="clearSearchBtn">Clear</button>
+      </div>
+
+      <div id="tableMessage" class="loading-message d-none">Please wait, loading patients...</div>
+      <div class="table-responsive patient-table-wrap">
+        <table class="table patient-table align-middle mb-0">
+          <thead>
+            <tr>
+              <th><button class="sort-button" data-sort="patientId">Patient ID <span></span></button></th>
+              <th><button class="sort-button" data-sort="patientName">Patient Name <span></span></button></th>
+              <th><button class="sort-button" data-sort="age">Age <span></span></button></th>
+              <th><button class="sort-button" data-sort="gender">Gender <span></span></button></th>
+              <th><button class="sort-button" data-sort="admissionDate">Admission Date <span></span></button></th>
+              <th><button class="sort-button" data-sort="ailment">Ailment <span></span></button></th>
+              <th><button class="sort-button" data-sort="assignedDoctor">Assigned Doctor <span></span></button></th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="patientTableBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty-state d-none">
+        <div class="empty-icon">♧</div>
+        <h3>No patients found</h3>
+        <p id="emptyDescription">Add a patient to get started.</p>
+        <button class="btn btn-primary btn-sm" id="emptyAddBtn">＋ Add Patient</button>
+      </div>
+      <div class="table-footer">
+        <span id="pageInfo">Page 1 of 1</span>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-secondary btn-sm" id="prevPage">Previous</button>
+          <button class="btn btn-outline-primary btn-sm" id="nextPage">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="col-lg-4">
+      <div class="reports-panel">
+        <h2>Reports</h2>
+        <div class="report-card">
+          <h3>Admissions by Date</h3>
+          <label for="reportStart">Start Date</label>
+          <input type="date" class="form-control form-control-sm" id="reportStart">
+          <label for="reportEnd">End Date</label>
+          <input type="date" class="form-control form-control-sm" id="reportEnd">
+          <button class="btn btn-primary btn-sm w-100 mt-2" id="dateReportBtn">Generate Report</button>
+        </div>
+        <div class="report-card">
+          <h3>Report by Ailment</h3>
+          <label for="reportAilment">Ailment</label>
+          <input type="text" class="form-control form-control-sm" id="reportAilment" placeholder="Enter ailment">
+          <button class="btn btn-primary btn-sm w-100 mt-2" id="ailmentReportBtn">Generate Report</button>
+        </div>
+        <div class="report-card">
+          <h3>Report by Doctor</h3>
+          <label for="reportDoctor">Doctor Name</label>
+          <input type="text" class="form-control form-control-sm" id="reportDoctor" placeholder="Enter doctor name">
+          <button class="btn btn-primary btn-sm w-100 mt-2" id="doctorReportBtn">Generate Report</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- Add / Update Patient Modal -->
+<div class="modal fade" id="patientModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-md">
+    <div class="modal-content">
+      <form id="patientForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title" id="patientModalTitle">Add Patient</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="formError" class="alert alert-danger d-none">Please correct the form errors.</div>
+          <div class="mb-3">
+            <label class="form-label" for="patientId">Patient ID</label>
+            <input type="text" class="form-control" id="patientId" readonly>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="patientName">Patient Name <span class="required">*</span></label>
+            <input class="form-control" id="patientName" maxlength="100" required>
+            <div class="invalid-feedback" id="patientNameError"></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="dob">Date of Birth <span class="required">*</span></label>
+            <input type="date" class="form-control" id="dob" required>
+            <div class="invalid-feedback" id="dobError"></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="gender">Gender <span class="required">*</span></label>
+            <select class="form-select" id="gender" required>
+              <option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option>
+            </select>
+            <div class="invalid-feedback" id="genderError"></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="admissionDate">Admission Date <span class="required">*</span></label>
+            <input type="date" class="form-control" id="admissionDate" required>
+            <div class="invalid-feedback" id="admissionDateError"></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="ailment">Ailment <span class="required">*</span></label>
+            <input class="form-control" id="ailment" maxlength="255" required>
+            <div class="invalid-feedback" id="ailmentError"></div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label" for="assignedDoctor">Assigned Doctor <span class="required">*</span></label>
+            <input class="form-control" id="assignedDoctor" maxlength="100" required>
+            <div class="invalid-feedback" id="assignedDoctorError"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="savePatientBtn">Save Patient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Delete confirmation modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Confirm Delete</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="warning-symbol">!</div>
+        <p class="text-center mb-1">Are you sure you want to delete this patient?</p>
+        <p class="text-center fw-semibold" id="deletePatientDetails"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn">Confirm Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Report results modal -->
+<div class="modal fade" id="reportModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-fullscreen-lg-down report-modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title" id="reportModalTitle">Report Results</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div id="reportLoading" class="loading-message d-none">Please wait, generating report...</div>
+        <div id="reportEmpty" class="empty-state d-none"><div class="empty-icon">⌕</div><h3>No matching records found</h3><p>Try changing the report filters.</p></div>
+        <div class="table-responsive" id="reportTableWrap">
+          <table class="table patient-table align-middle">
+            <thead><tr><th>Patient ID</th><th>Patient Name</th><th>Age</th><th>Gender</th><th>Admission Date</th><th>Ailment</th><th>Assigned Doctor</th></tr></thead>
+            <tbody id="reportTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer justify-content-between">
+        <div class="d-flex align-items-center gap-2"><span id="reportPageInfo">Page 1 of 1</span><button class="btn btn-outline-secondary btn-sm" id="reportPrev">Previous</button><button class="btn btn-outline-primary btn-sm" id="reportNext">Next</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed top-0 end-0 p-3">
+  <div id="appToast" class="toast text-bg-success border-0" role="alert">
+    <div class="d-flex"><div class="toast-body" id="toastMessage"></div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
