@@ -4,7 +4,8 @@ Add Patient - https://github.com/gchaithranayak/Hospital-Management-System/blob/
 
 Update Patient - https://github.com/gchaithranayak/Hospital-Management-System/blob/main/update_patient.png
 
-Delete Patient -
+Delete Patient - https://github.com/gchaithranayak/Hospital-Management-System/blob/main/delete.png
 
-Report -
+Report - https://github.com/gchaithranayak/Hospital-Management-System/blob/main/homepage.png
+
 
