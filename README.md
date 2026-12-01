@@ -13,6 +13,6 @@ Report By Admission Date - https://github.com/gchaithranayak/Hospital-Management
 
 Report By Ailment - https://github.com/gchaithranayak/Hospital-Management-System/blob/main/display_ailment.png
 
-Report By Doctor Name -  
+Report By Doctor Name -  https://github.com/gchaithranayak/Hospital-Management-System/blob/main/display_by_doctorname.png
 
 
