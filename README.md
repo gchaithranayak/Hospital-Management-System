@@ -11,7 +11,7 @@ Report - https://github.com/gchaithranayak/Hospital-Management-System/blob/main/
 
 Report By Admission Date - https://github.com/gchaithranayak/Hospital-Management-System/blob/main/Report_By_Admissiondate.png
 
-Report By Ailment -
+Report By Ailment - https://github.com/gchaithranayak/Hospital-Management-System/blob/main/display_ailment.png
 
 Report By Doctor Name -  
 
