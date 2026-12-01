@@ -1,19 +1,29 @@
 
-Home Page - https://github.com/gchaithranayak/Hospital-Management-System/blob/main/homepage.png
+# Project Screenshots
 
-Add Patient - https://github.com/gchaithranayak/Hospital-Management-System/blob/main/add_patient.png
+### 1. Home Page
+![Home Page](homepage.png)
 
-Update Patient - https://github.com/gchaithranayak/Hospital-Management-System/blob/main/update_patient.png
+### 2. Add Patient
+![Add Patient](add_patient.png)
 
-Delete Patient - https://github.com/gchaithranayak/Hospital-Management-System/blob/main/delete.png
+### 3. Update Patient
+![Update Patient](update_patient.png)
 
-Report - https://github.com/gchaithranayak/Hospital-Management-System/blob/main/homepage.png
+### 4. Delete Patient
+![Delete Patient](delete.png)
 
-Report By Admission Date - https://github.com/gchaithranayak/Hospital-Management-System/blob/main/Report_By_Admissiondate.png
+### 5. Report
+![Report](homepage.png)
 
-Report By Ailment - https://github.com/gchaithranayak/Hospital-Management-System/blob/main/display_ailment.png
+### 6. Report By Admission Date
+![Report By Admission Date](Report_By_Admissiondate.png)
 
-Report By Doctor Name -  https://github.com/gchaithranayak/Hospital-Management-System/blob/main/display_by_doctorname.png
+### 7. Report By Ailment
+![Report By Ailment](display_ailment.png)
+
+### 8. Report By Doctor
+![Report By Doctor](display_by_doctorname.png)
 
 
 # Hospital Management System REST API
