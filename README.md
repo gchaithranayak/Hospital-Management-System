@@ -9,7 +9,7 @@ Delete Patient - https://github.com/gchaithranayak/Hospital-Management-System/bl
 
 Report - https://github.com/gchaithranayak/Hospital-Management-System/blob/main/homepage.png
 
-Report By Admission Date -
+Report By Admission Date - https://github.com/gchaithranayak/Hospital-Management-System/blob/main/Report_By_Admissiondate.png
 
 Report By Ailment -
 
