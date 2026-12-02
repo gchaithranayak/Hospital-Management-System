@@ -25,6 +25,7 @@
 ### 8. Report By Doctor
 ![Report By Doctor](display_by_doctorname.png)
 
+Deployment Link - https://hospital-management-system-production-d0c0867a.up.railway.app/?utm_source=chatgpt.com
 
 # Hospital Management System REST API
 
