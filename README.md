@@ -25,7 +25,7 @@
 ### 8. Report By Doctor
 ![Report By Doctor](display_by_doctorname.png)
 
-Deployment Link - hospital-management-system-production-d0c0867a.up.railway.app
+Deployment Link - [hospital-management-system-production-d0c0867a.up.railway.app](https://hospital-management-system-production-d0c0867a.up.railway.app/)
 
 # Hospital Management System REST API
 
