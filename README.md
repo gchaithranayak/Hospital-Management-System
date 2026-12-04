@@ -1,31 +1,4 @@
 
-# Project Screenshots
-
-### 1. Home Page
-![Home Page](homepage.png)
-
-### 2. Add Patient
-![Add Patient](add_patient.png)
-
-### 3. Update Patient
-![Update Patient](update_patient.png)
-
-### 4. Delete Patient
-![Delete Patient](delete.png)
-
-### 5. Report
-![Report](homepage.png)
-
-### 6. Report By Admission Date
-![Report By Admission Date](Report_By_Admissiondate.png)
-
-### 7. Report By Ailment
-![Report By Ailment](display_ailment.png)
-
-### 8. Report By Doctor
-![Report By Doctor](display_by_doctorname.png)
-
-Deployment Link - [hospital-management-system-production-d0c0867a.up.railway.app](https://hospital-management-system-production-d0c0867a.up.railway.app/)
 
 # 🏥 Hospital Management System
 
@@ -183,4 +156,33 @@ The main objective of this project is to develop a simple and efficient hospital
 ## Author
 
 **Chaithra**  
+
+# Project Screenshots
+
+### 1. Home Page
+![Home Page](homepage.png)
+
+### 2. Add Patient
+![Add Patient](add_patient.png)
+
+### 3. Update Patient
+![Update Patient](update_patient.png)
+
+### 4. Delete Patient
+![Delete Patient](delete.png)
+
+### 5. Report
+![Report](homepage.png)
+
+### 6. Report By Admission Date
+![Report By Admission Date](Report_By_Admissiondate.png)
+
+### 7. Report By Ailment
+![Report By Ailment](display_ailment.png)
+
+### 8. Report By Doctor
+![Report By Doctor](display_by_doctorname.png)
+
+Deployment Link - [hospital-management-system-production-d0c0867a.up.railway.app](https://hospital-management-system-production-d0c0867a.up.railway.app/)
+
 
