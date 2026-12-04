@@ -27,104 +27,160 @@
 
 Deployment Link - [hospital-management-system-production-d0c0867a.up.railway.app](https://hospital-management-system-production-d0c0867a.up.railway.app/)
 
-# Hospital Management System REST API
+# 🏥 Hospital Management System
 
-A Spring Boot + MySQL backend with a Bootstrap 5 and Vanilla JavaScript frontend.
+## Project Overview
 
-## Requirements
-- Java 27
-- Maven 3.6.3 or later
-- MySQL Server 8.x
-- Eclipse IDE (or another Java IDE)
-- Internet connection for the Bootstrap CDN and first Maven dependency download
+The **Hospital Management System** is a web-based application developed to simplify and manage patient records in a hospital. It provides an easy-to-use interface for adding, viewing, updating and deleting patient details.
 
-This project uses Spring Boot 4.2.0. The official Spring Boot system requirements list Java 27 as supported:
-https://docs.spring.io/spring-boot/system-requirements.html
+The application also provides report generation facilities to search patient records based on admission dates, ailments and assigned doctors.
 
-## 1. Create the database
-Open MySQL Workbench or the MySQL command line and run:
+## Features
 
-```sql
-CREATE DATABASE hospitaldb;
-```
+### 1. Patient Management
+- Add new patient records.
+- View all registered patients.
+- Update existing patient information.
+- Delete patient records.
+- Automatically generate unique Patient IDs.
+- Calculate patient age using Date of Birth.
 
-The application uses `spring.jpa.hibernate.ddl-auto=update`, so Hibernate creates/updates the `Patients` table when the application starts.
+### 2. Patient Details
+The system maintains the following information:
+- Patient ID
+- Patient Name
+- Date of Birth
+- Age (automatically calculated)
+- Gender
+- Admission Date
+- Ailment
+- Assigned Doctor
 
-## 2. Set your MySQL password
-Open:
+### 3. Input Validation
+- Patient name accepts alphabets and spaces only.
+- Numbers and special characters are not allowed in patient names.
+- Required fields are validated.
+- Date fields are validated.
+- Validation is applied when adding and updating patients.
 
-`src/main/resources/application.properties`
+### 4. Search and Sorting
+- Search patients using Patient ID or Patient Name.
+- Sort patient records by different columns.
+- Clear search results easily.
+- Navigate records using pagination.
 
-Change:
+### 5. Reports
+- Generate admission reports using a date range.
+- Search patient records by ailment.
+- Search patient records by doctor.
+- View patient counts for each doctor.
 
-```properties
-spring.datasource.username=root
-spring.datasource.password=YOUR_MYSQL_PASSWORD
-```
+### 6. User Interface
+- Responsive web interface.
+- Bootstrap-based design.
+- Add and Update patient forms.
+- Confirmation before deleting records.
+- Success and error notifications.
+- Refresh patient records.
 
-to the username and password configured on your MySQL server.
+## Technologies Used
 
-## 3. Import into Eclipse
-1. Extract the ZIP file.
-2. Open Eclipse.
-3. Select **File > Import**.
-4. Select **Maven > Existing Maven Projects**.
-5. Browse to the extracted `HospitalManagementSystem` folder.
-6. Select `pom.xml`, then click **Finish**.
-7. Wait for Maven dependencies to download.
+| Technology | Purpose |
+|---|---|
+| Java | Backend programming |
+| Spring Boot | Backend framework |
+| Spring Data JPA | Database operations |
+| REST API | Communication between frontend and backend |
+| MySQL | Database |
+| HTML5 | Web page structure |
+| CSS3 | Styling |
+| JavaScript | Frontend functionality |
+| Bootstrap 5 | Responsive user interface |
+| Maven | Project and dependency management |
+| Docker | Application containerization |
+| Railway | Cloud deployment |
 
-## 4. Run the application
-1. In Eclipse, open `src/main/java`.
-2. Open `HospitalManagementApplication.java`.
-3. Right-click the file.
-4. Select **Run As > Java Application** (or **Spring Boot App**, if available).
-5. Wait until the console says the application has started.
+## System Architecture
 
-Open this URL in Chrome:
+The application follows a layered architecture:
+
+1. **Frontend:** HTML, CSS, JavaScript and Bootstrap 5.
+2. **Controller Layer:** Handles HTTP requests and responses.
+3. **Service Layer:** Handles business logic.
+4. **Repository Layer:** Performs database operations using Spring Data JPA.
+5. **Database:** MySQL stores patient information.
+
+## Database Details
+
+**Database Name:** `hospitaldb`
+
+**Table Name:** `Patients`
+
+The Patients table contains:
+- PatientID – Primary Key with Auto Increment
+- PatientName
+- DateOfBirth
+- Gender
+- AdmissionDate
+- Ailment
+- AssignedDoctor
+
+## REST API Endpoints
+
+Base URL: `/api/v1/patients`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Get all patients |
+| GET | `/{patientId}` | Get patient by ID |
+| GET | `/next-id` | Get next patient ID |
+| POST | `/` | Add a new patient |
+| PUT | `/{patientId}` | Update patient details |
+| DELETE | `/{patientId}` | Delete a patient |
+| GET | `/reports/admissions` | Admission date report |
+| GET | `/reports/ailment` | Search by ailment |
+| GET | `/reports/doctor` | Search by doctor |
+| GET | `/reports/doctor-counts` | Patient count by doctor |
+
+## Installation and Execution
+
+### Prerequisites
+- Java Development Kit (JDK)
+- MySQL Server
+- Eclipse IDE or another Java IDE
+- Maven
+
+### Steps
+
+1. Clone or download this repository.
+2. Open the project in Eclipse.
+3. Create the MySQL database named `hospitaldb`.
+4. Configure the MySQL username and password in `application.properties`.
+5. Update the database configuration according to your environment.
+6. Run `HospitalManagementApplication.java` as a Spring Boot application.
+7. Open your browser and visit:
 
 `http://localhost:8080/`
 
-The frontend is served by Spring Boot from `src/main/resources/static/`.
+## Project Deployment
 
-## 5. API endpoints
+The application is deployed using **Railway** with Docker and GitHub integration.
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/v1/patients` | Add patient |
-| GET | `/api/v1/patients` | List all patients |
-| GET | `/api/v1/patients/{patientId}` | Get one patient |
-| PUT | `/api/v1/patients/{patientId}` | Update patient |
-| DELETE | `/api/v1/patients/{patientId}` | Delete patient |
-| GET | `/api/v1/patients/reports/admissions?start=2026-01-01&end=2026-12-31` | Admissions report |
-| GET | `/api/v1/patients/reports/ailment?ailment=fever` | Ailment report |
-| GET | `/api/v1/patients/reports/doctor?doctor=Dr%20Rao` | Doctor report |
-| GET | `/api/v1/patients/reports/doctor-counts` | Patient count grouped by doctor |
+The deployed application can be accessed through its public Railway URL.
 
-## 6. Example POST body
+## Project Objective
 
-```json
-{
-  "patientName": "Ananya Rao",
-  "dob": "2000-05-15",
-  "gender": "Female",
-  "admissionDate": "2026-11-29",
-  "ailment": "Fever",
-  "assignedDoctor": "Dr. Rao"
-}
-```
+The main objective of this project is to develop a simple and efficient hospital patient management application that reduces manual record maintenance and makes patient information easier to manage and retrieve.
 
-The API response includes `age`, calculated from `dob`. Do not send an Age value in POST or PUT.
+## Future Enhancements
 
-Dates are sent to the API in ISO format `YYYY-MM-DD`; the page displays dates as `DD/MM/YYYY`.
+- Patient appointment scheduling.
+- Doctor login and authentication.
+- Patient medical history management.
+- Medicine and billing management.
+- Role-based access control.
 
-## Notes
-- Patient ID is generated by MySQL.
-- DOB is stored; Age is calculated and not stored.
-- Age is calculated using the current date, so it updates automatically as birthdays pass.
-- The report date range checks that Start Date is not after End Date.
-- The report and patient tables paginate five records per page.
-- The department-count requirement is not implemented because the supplied database schema has no Department field. Doctor-wise patient counts are available.
-- If your existing database already has an older `Patients` table with an `Age` column, `ddl-auto=update` will not automatically remove that old column. Back up any data first; for a fresh project database, create an empty `hospitaldb` before first run.
+## Author
 
-
+**Chaithra**  
 
