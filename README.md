@@ -183,5 +183,5 @@ The main objective of this project is to develop a simple and efficient hospital
 ### 8. Report By Doctor
 ![Report By Doctor](display_by_doctorname.png)
 
-https://hospital-management-system-production-67abcade.up.railway.app/
+Deployment Link - https://hospital-management-system-production-67abcade.up.railway.app/
 
